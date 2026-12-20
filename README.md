@@ -4,6 +4,7 @@ Projeto de portfólio em **PostgreSQL** sobre a base pública da Olist (marketpl
 
 > **Resumo em 3 linhas:** o crescimento de 2017 veio de volume e travou em 2018; a receita é muito concentrada em SP, RJ e MG; e o atraso na entrega derruba a nota do cliente de 4,3 para 2,3, já no primeiro dia de atraso.
 
+![Dashboard do projeto](imagens/00_dashboard.png)
 ---
 
 ## Perguntas respondidas
@@ -25,7 +26,7 @@ Projeto de portfólio em **PostgreSQL** sobre a base pública da Olist (marketpl
 
 - **Fonte:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (Kaggle).
 - **Tabelas usadas (8):** `customers`, `sellers`, `products`, `product_category_translation`, `orders`, `order_items`, `order_payments`, `order_reviews`.
-- **Não usada:** tabela de geolocalização (~1 milhão de linhas, sem necessidade para as perguntas).
+- **Não usada:** tabela de geolocalização (~1 milhão de linhas, sem necessidade de utilização para este projeto).
 - **Observação:** a tabela de pagamentos foi carregada, mas não entrou nas análises.
 
 ## Ferramentas e técnicas
@@ -39,10 +40,10 @@ Projeto de portfólio em **PostgreSQL** sobre a base pública da Olist (marketpl
 ## Estrutura do repositório
 
 ```
-├── 01_criar_tabelas.sql     # criação das tabelas (CREATE TABLE)
-├── 02_views_limpas.sql      # views com as regras de limpeza
-├── 03_analises.sql          # as 10 perguntas de negócio, comentadas
-├── imagens/                 # gráficos e prints dos resultados
+├── 01_criacao_das_tabelas.sql     # criação das tabelas (CREATE TABLE)
+├── 02_views_limpas.sql            # views com as regras de limpeza
+├── 03_analises.sql                # as 10 perguntas de negócio, comentadas
+├── imagens/                       # gráficos e prints dos resultados
 └── README.md
 ```
 
@@ -70,6 +71,8 @@ Antes de analisar, validei a base e tomei as decisões abaixo. Todas estão impl
 - O ticket médio ficou estável (R$ 125 a R$ 149): o crescimento veio de **mais pedidos**, e não de pedidos maiores.
 - Receita total na janela analisada: cerca de **R$ 13,2 milhões**.
 
+![Receita mensal](imagens/01_receita_mensal.png)
+
 ### 2. Categorias pulverizadas, mas com perfis diferentes
 - Nenhuma categoria domina: a líder (`health_beauty`) tem 9,3% e as 10 maiores somam cerca de 62%.
 - `bed_bath_table` tem **mais pedidos** (9.267), mas só a 3ª receita; `watches_gifts` tem menos pedidos (5.489) e a 2ª receita. A receita por pedido é de ~R$ 212 contra ~R$ 110: volume e valor contam histórias diferentes.
@@ -79,6 +82,8 @@ Antes de analisar, validei a base e tomei as decisões abaixo. Todas estão impl
 - A cidade de São Paulo sozinha responde por ~14% da receita, e as 10 maiores cidades por cerca de um terço.
 - O frete médio por item vai de R$ 15 (SP) a R$ 43 (RR), quase 3 vezes mais.
 
+![Receita por estado](imagens/04_receita_por_estado.png)
+
 ### 4. Entrega: lenta no Norte/Nordeste, e o RJ é o ponto de atenção
 - SP entrega em **8,7 dias**; RR em **29,9 dias**. Os estados mais lentos são também os de frete mais alto (correlação, não prova de causa).
 - O prazo prometido é bem folgado: SP promete 19,7 dias e entrega em 8,7. Por isso estados como AM, AP e RO têm só ~3% de atraso mesmo entregando em 20+ dias. **Um % de atraso baixo pode refletir promessa generosa, e não serviço bom.**
@@ -86,6 +91,8 @@ Antes de analisar, validei a base e tomei as decisões abaixo. Todas estão impl
 - Nordeste com os maiores percentuais: AL (21,5%), MA (17,5%) e SE (15,4%).
 - Dois picos de atraso: **nov/2017 (12,4%)**, na Black Friday, e **mar/2018 (19,0%)**, o pior mês da série (fev/2018: 14,1%). Depois a operação melhorou: o prazo médio caiu de 16,2 dias (mar/2018) para 7,7 dias (ago/2018).
 - Mesmo com a entrega melhorando em jun/ago de 2018, a receita não cresceu, então o atraso, sozinho, não explica o platô de 2018.
+
+![Atraso por mês](imagens/02_atraso_por_mes.png)
 
 ### 5. O atraso destrói a avaliação, e a queda começa no primeiro dia
 
@@ -100,6 +107,8 @@ Antes de analisar, validei a base e tomei as decisões abaixo. Todas estão impl
 - Só ~6,7% dos pedidos atrasam, mas eles respondem por **cerca de um terço de todas as notas baixas**.
 - **Atenção:** os outros dois terços das notas baixas vêm de pedidos entregues no prazo. O atraso é o maior fator isolado, mas não o único.
 - 44% dos pedidos atrasados passam de 7 dias, a faixa em que a nota praticamente chega ao fundo.
+
+![Nota por faixa de atraso](imagens/03_nota_por_atraso.png)
 
 ### 6. Vendedores: um grande com desempenho ruim e um padrão a seguir
 Os 20 maiores vendedores (mínimo de 50 pedidos) somam ~R$ 2,8 milhões, cerca de **21% da receita**, e são menos de 1% dos 3.095 vendedores da base.
@@ -149,7 +158,7 @@ Os 20 maiores vendedores (mínimo de 50 pedidos) somam ~R$ 2,8 milhões, cerca d
 
 1. Baixe a base no [Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
 2. Crie um banco chamado `olist` no PostgreSQL.
-3. Execute `01_criar_tabelas.sql` e importe cada CSV na tabela correspondente (pgAdmin: *Import/Export Data*, formato CSV, cabeçalho ligado, UTF-8).
+3. Execute `01_criacao_das_tabelas.sql` e importe cada CSV na tabela correspondente (pgAdmin: *Import/Export Data*, formato CSV, cabeçalho ligado, UTF-8).
 4. Execute `02_views_limpas.sql`.
 5. Execute as consultas de `03_analises.sql`.
 
@@ -157,4 +166,4 @@ Os 20 maiores vendedores (mínimo de 50 pedidos) somam ~R$ 2,8 milhões, cerca d
 
 Sou graduado em Administração, com mais de 7 anos de experiência em Compras (negociação, homologação de fornecedores e contratos), e estou fazendo a transição para Análise de Dados. Este é meu segundo projeto de portfólio; o primeiro foi uma análise de gastos de compras com Python e Power BI: [analise-spend-fornecedores](https://github.com/GabrieLima18/analise-spend-fornecedores).
 
-[Seu LinkedIn aqui]
+[LinkedIn](https://www.linkedin.com/in/gabriel-correia-656a74180) · [E-mail](mailto:gabrielcorreia1806@gmail.com)
