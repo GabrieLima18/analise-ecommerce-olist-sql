@@ -44,7 +44,8 @@ Projeto de portfólio em **PostgreSQL** sobre a base pública da Olist (marketpl
 ├── 02_views_limpas.sql            # views com as regras de limpeza
 ├── 03_analises.sql                # as 10 perguntas de negócio, comentadas
 ├── imagens/                       # gráficos e prints dos resultados
-├── dashboard_olist.pbix           # dashboard no powerBI
+├── dashboard_olist.pbix           # dashboard no Power BI
+├── .gitattributes                 # configuração para o GitHub reconhecer o SQL
 └── README.md
 ```
 
